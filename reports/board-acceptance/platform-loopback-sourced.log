@@ -1,0 +1,13 @@
+[DT] pynq_board = Mizar-Z7020
+[DT] ps-clk-frequency = 33333333 Hz (33.333333 MHz)
+[SLCR] ARM_FBDIV=40 DIV=2 -> hw_cpu=666.667 MHz, sw_cpu=666.667 MHz
+[SLCR] IO_FBDIV=30 FCLK0 div0=5 div1=2 -> hw_fclk0=100.000 MHz, sw_fclk0=100.000 MHz
+[DT] pynq_board = Mizar-Z7020
+[DT] ps-clk-frequency = 33333333 Hz (33.333333 MHz)
+[SLCR] ARM_FBDIV=40 DIV=2 -> hw_cpu=666.667 MHz, sw_cpu=666.667 MHz
+[SLCR] IO_FBDIV=30 FCLK0 div0=10 div1=1 -> hw_fclk0=100.000 MHz, sw_fclk0=100.000 MHz
+[DMA] PASS       64 B (tx=0x38048000 rx=0x3804a000)   0.96 ms (   0.1 MB/s)
+[DMA] PASS     4096 B (tx=0x38048000 rx=0x3804a000)   0.95 ms (   4.3 MB/s)
+[DMA] PASS    65536 B (tx=0x38050000 rx=0x38060000)   1.05 ms (  62.5 MB/s)
+[DMA] PASS  1048576 B (tx=0x38100000 rx=0x38200000)   3.76 ms ( 279.2 MB/s)
+PASS: Mizar-Z7020 PYNQ 3.1.1 Clock + XRT/CMA + AXI DMA Loopback verified!

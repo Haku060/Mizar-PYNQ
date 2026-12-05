@@ -1,0 +1,31 @@
+mizar-pynq
+Linux mizar-pynq 6.6.10-xilinx-v2024.1-g3c0eca68c652 #1 SMP PREEMPT Sat Apr 27 05:22:24 UTC 2024 armv7l armv7l armv7l GNU/Linux
+PRETTY_NAME="PynqLinux, based on Ubuntu 22.04"
+MicroPhase Mizar-Z7020
+Mizar-Z7020
+processor	: 0
+model name	: ARMv7 Processor rev 0 (v7l)
+processor	: 1
+model name	: ARMv7 Processor rev 0 (v7l)
+MemTotal:        1023020 kB
+CmaTotal:         131072 kB
+NAME         SIZE FSTYPE MOUNTPOINTS
+mmcblk0     29.1G        
+├─mmcblk0p1  130M vfat   /boot
+└─mmcblk0p2   29G ext4   /
+/dev/mmcblk0p2 ext4
+dev:    size   erasesize  name
+zocl                  167936  1
+crw-rw---- 1 root render 226, 128 May  3 16:44 /dev/dri/renderD128
+--w------- 1 root root       4096 May  3 17:13 /sys/class/fpga_manager/fpga0/firmware
+	Speed: 1000Mb/s
+	Duplex: Full
+	Link detected: yes
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+active
+Jupyter 9090 HTTP 302
+Jupyter 8888 HTTP 000
+3.10.4 (main, Apr  2 2022, 09:04:19) [GCC 11.2.0] 1.21.5 3.1.1
+EmbeddedDevice
+666.66666 99.999999
+

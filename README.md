@@ -1,5 +1,7 @@
 # Mizar-Z7020 PYNQ 3.1.1 Minimal Board Port
 
+[实体板验收报告及原始日志](docs/BOARD_ACCEPTANCE.md) · [验收清单](docs/ACCEPTANCE_CHECKLIST.md)
+
 为实体 **MicroPhase Mizar-Z7020 (`xc7z020clg400-2`)** 构建的独立可启动、可复现、低磁盘占用的 **PYNQ 3.1.1 (Carlisle)** SD 卡镜像工程。
 
 > **重要声明**：镜像构建与静态检查通过**不等同于**实体板移植验收通过。所有需在实体板上验证的项目均已在 [docs/ACCEPTANCE_CHECKLIST.md](docs/ACCEPTANCE_CHECKLIST.md) 中明确标注为 **待验收**。
