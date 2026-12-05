@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * MicroPhase Mizar-Z7020 U-Boot Device Tree
+ * Derived from upstream Xilinx u-boot-xlnx (xilinx-v2024.1) zynq-7000.dtsi
+ * Hardware verified against Mizar Z7 schematic Rev 1.1:
+ *   - PS_CLK:   33.333333 MHz
+ *   - DDR3:     1 GiB (0x00000000 .. 0x3FFFFFFF)
+ *   - UART1:    MIO 48..49 (serial0, 115200n8)
+ *   - SDIO0:    MIO 40..45 (no CD/WP pins)
+ *   - ENET0:    MIO 16..27 + MDIO 52..53 (RTL8211E-VL, PHYAD=1, rgmii-id)
+ *   - USB0:     MIO 28..39 + reset MIO 46 (USB3320C-EZK ULPI)
+ *   - QSPI:     disabled (do not touch board QSPI flash)
+ */
+/dts-v1/;
+#include "zynq-7000.dtsi"
+#include <dt-bindings/gpio/gpio.h>
+
+/ {
+	model = "MicroPhase Mizar-Z7020";
+	compatible = "microphase,mizar-z7020", "xlnx,zynq-7000";
+
+	aliases {
+		ethernet0 = &gem0;
+		serial0 = &uart1;
+		mmc0 = &sdhci0;
+	};
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0x0 0x40000000>;
+	};
+
+	chosen {
+		bootargs = "";
+		stdout-path = "serial0:115200n8";
+	};
+
+	usb_phy0: phy0 {
+		#phy-cells = <0>;
+		compatible = "usb-nop-xceiv";
+		reset-gpios = <&gpio0 46 GPIO_ACTIVE_LOW>;
+	};
+};
+
+&clkc {
+	ps-clk-frequency = <33333333>;
+};
+
+&gem0 {
+	status = "okay";
+	phy-mode = "rgmii-id";
+	phy-handle = <&ethernet_phy>;
+
+	ethernet_phy: ethernet-phy@1 {
+		reg = <1>;
+	};
+};
+
+&qspi {
+	status = "disabled";
+};
+
+&sdhci0 {
+	bootph-all;
+	status = "okay";
+	disable-wp;
+	broken-cd;
+};
+
+&uart1 {
+	bootph-all;
+	status = "okay";
+};
+
+&usb0 {
+	status = "okay";
+	dr_mode = "host";
+	usb-phy = <&usb_phy0>;
+};

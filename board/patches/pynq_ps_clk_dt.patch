@@ -1,0 +1,69 @@
+--- a/pynq/ps.py
++++ b/pynq/ps.py
+@@ -573,15 +573,51 @@
+     `Clocks` instead.
+ 
+     """
+-    DEFAULT_SRC_CLK_MHZ = 50.0
+     SLCR_BASE_ADDRESS = 0xF8000000
++    DT_PS_CLK_PATHS = (
++        '/proc/device-tree/axi/slcr@f8000000/clkc@100/ps-clk-frequency',
++        '/proc/device-tree/amba/slcr@f8000000/clkc@100/ps-clk-frequency',
++    )
+ 
+     VALID_CLOCK_DIV_PRODUCTS = {i*j: (i, j)
+-                                for i in range(1 << 6)
+-                                for j in range(1 << 6)}
+-
+-    def __init__(self, ref_clk_mhz=DEFAULT_SRC_CLK_MHZ, device=None):
+-        self._ref_clk_mhz = ref_clk_mhz
++                                for i in range(1, 1 << 6)
++                                for j in range(1, 1 << 6)}
++
++    @classmethod
++    def _read_dt_ps_clk_mhz(cls):
++        import glob
++        import struct
++
++        candidates = list(cls.DT_PS_CLK_PATHS) + sorted(
++            glob.glob('/proc/device-tree/*/slcr@f8000000/clkc@100/ps-clk-frequency')
++        )
++        for path in candidates:
++            if os.path.isfile(path):
++                with open(path, 'rb') as f:
++                    raw = f.read()
++                if len(raw) != 4:
++                    raise RuntimeError(
++                        f'Invalid ps-clk-frequency in {path}: expected 4 bytes, got {len(raw)}'
++                    )
++                hz = struct.unpack('>I', raw)[0]
++                mhz = hz / 1e6
++                if not (20.0 <= mhz <= 60.0):
++                    raise RuntimeError(
++                        f'Out-of-range ps-clk-frequency in {path}: {mhz} MHz'
++                    )
++                return mhz
++        raise RuntimeError(
++            'Unable to determine Zynq PS_CLK from device tree '
++            '(refusing to silently fall back to 50.0 MHz). '
++            f'Checked: {cls.DT_PS_CLK_PATHS}'
++        )
++
++    def __init__(self, ref_clk_mhz=None, device=None):
++        if ref_clk_mhz is None:
++            ref_clk_mhz = self._read_dt_ps_clk_mhz()
++        if not (20.0 <= float(ref_clk_mhz) <= 60.0):
++            raise ValueError(f'Invalid ref_clk_mhz={ref_clk_mhz}')
++        self._ref_clk_mhz = float(ref_clk_mhz)
+ 
+         from .mmio import MMIO
+         self._slcr_mmio = MMIO(self.SLCR_BASE_ADDRESS, 0x200, device=device)
+@@ -658,6 +694,8 @@
+ 
+         """
+         pll_fbdiv = pll_reg.PLL_FDIV
++        if pll_fbdiv == 0:
++            raise RuntimeError('SLCR PLL_FDIV register readback is 0')
+         clk_mhz = self._ref_clk_mhz * pll_fbdiv
+ 
+         return round(clk_mhz, 6)

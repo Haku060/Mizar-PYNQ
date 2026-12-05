@@ -1,0 +1,22 @@
+# Large binaries, downloads, and build outputs
+downloads/
+build/
+*.img
+*.img.xz
+*.zip
+*.tar.gz
+*.tar.xz
+*.bin
+*.BIN
+*.elf
+*.bit
+*.xsa
+*.dtb
+*.ub
+*.scr
+*.log
+*.jou
+*.str
+.Xil/
+__pycache__/
+*.pyc
